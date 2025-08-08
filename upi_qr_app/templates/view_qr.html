@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View UPI QR</title>
+</head>
+<style>
+    body{
+        background-color: aquamarine;
+    }
+</style>
+<body>
+    <h2>Scan to Pay {{ qr.name }}</h2>
+    <p><strong>Phone:</strong> {{ qr.phone }}</p>
+    <p><strong>UPI ID:</strong> {{ qr.upi_id }}</p>
+    <img src="{{ qr.qr_image.url }}" alt="QR Code" width="250"><br><br>
+
+    <!-- Download -->
+    <a href="{{ qr.qr_image.url }}" download>
+        <button>Download</button>
+    </a>
+
+    <!-- Print -->
+    <button onclick="window.print()">Print</button>
+
+    <!-- Share -->
+    <button onclick="shareQR()">Share</button>
+
+    <script>
+        function shareQR() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Scan and Pay',
+                    text: 'Here is my UPI QR code',
+                    url: window.location.href
+                }).catch(error => console.log('Sharing failed:', error));
+            } else {
+                alert("Sharing not supported on this device.");
+            }
+        }
+    </script>
+</body>
+</html>

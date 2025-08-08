@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate UPI QR Code</title>
+</head>
+<style>
+    body{
+        background-color: aqua;
+    }
+    form{
+        margin-top:-50px ;
+        margin-left:25% ;
+    }
+    .border{
+        border: 0px solid black;
+        height:250px;
+        width: 300px;
+        background-color: blueviolet;
+        margin-top: 30px;
+        margin-left: 40%;
+        border-radius:  20px;
+        box-shadow:0px 0px 30px black;
+        
+        
+        
+    }
+    h1{
+        margin-left: 20%;
+    }
+    button{
+        background-color: brown;
+    }
+    .h{
+        border: 0px solid black;
+        width: 600px;
+        height: 50px;
+        background-color: blue;
+        
+        margin-left: 30%;
+        border-radius: 30px;
+        box-shadow: 0px 0px 10px black;
+    }
+    .line{
+        border: 0px solid black;
+        width: 10px;
+        height: 200px;
+        background-color: gray;
+        margin-left: 750px;
+        display: flex;
+
+    }
+    
+</style>
+<body>
+    <div class="h">
+    <h1>Generate UPI QR Code</h1>
+    </div>
+    <div class="line"></div>
+    <div class="border"> 
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="id_name">Name:</label><br>
+        <input type="text" name="name" id="id_name" value="{{ form.name.value|default:'' }}"><br><br>
+
+        <label for="id_phone">Phone:</label><br>
+        <input type="text" name="phone" id="id_phone" value="{{ form.phone.value|default:'' }}"><br><br>
+
+        <label for="id_upi_id">UPI ID:</label><br>
+        <input type="text" name="upi_id" id="id_upi_id" value="{{ form.upi_id.value|default:'' }}"><br><br>
+
+        <button type="submit">Generate QR</button>
+    </form>
+    </div>
+
+    {% if form.errors %}
+        <div style="color: red;">
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
